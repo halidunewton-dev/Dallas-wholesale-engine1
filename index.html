@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dallas Wholesale Engine v3</title>
+<style>
+:root{--bg:#ffffff;--c:#ffffff;--a:#0e4a3a;--a2:#062a21;--t:#12261f;--m:#61736c;--b:#dbe5e1;--g:#13795b;--r:#b42318;--y:#9a6700;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{font:14px system-ui,-apple-system,sans-serif;color:var(--t);margin:0;padding:12px 12px 70px;background:linear-gradient(180deg,#062a21 0,#0e4a3a 210px,#eef4f1 210px,#fff 620px) no-repeat,#fff}
+body>*{max-width:1400px;margin-left:auto;margin-right:auto}
+h2{font:600 1.9rem/1.15 var(--serif);color:#fff;margin:0 auto;padding:30px 4px 6px;letter-spacing:.01em;animation:up .7s both}
+.tag{color:#fff;opacity:.8;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:0 4px;margin-bottom:22px;animation:up .7s .08s both}
+.tag:before{content:"";display:block;width:54px;height:1px;background:#fff;margin:6px 0 12px;transform-origin:left;animation:line 1s .25s both}
+.card{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:18px 16px;margin-bottom:16px;min-width:0;overflow:hidden;box-shadow:0 14px 34px -22px #062a2166;animation:up .7s both;transition:box-shadow .35s,border-color .35s}
+.card:nth-of-type(3){animation-delay:.08s}.card:nth-of-type(4){animation-delay:.16s}.card:nth-of-type(5){animation-delay:.24s}.card:nth-of-type(6){animation-delay:.32s}
+.card:hover{box-shadow:0 22px 44px -22px #062a2180;border-color:#a9c4ba}
+.card>b{display:block;font:600 1.12rem var(--serif);color:var(--a);margin-bottom:8px}
+.dark{background:linear-gradient(145deg,#0e4a3a,#062a21);border-color:#062a21;color:#fff}.dark>b{color:#fff}.dark label{color:#c9dbd4}
+input,select,textarea{background:#fff;color:var(--t);border:1px solid var(--b);border-radius:10px;padding:8px 10px;width:100%;font-size:14px;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px #0e4a3a26}
+label{font-size:11px;color:var(--m);display:block;margin-bottom:3px;letter-spacing:.03em}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px;align-items:end}
+.drop{margin-top:10px;border:1px dashed var(--a);border-radius:14px;padding:22px 16px;text-align:center;color:var(--t);font-size:14px;cursor:pointer;background:linear-gradient(180deg,#fff,#f1f7f4);transition:transform .25s,box-shadow .25s,background .25s}
+.drop:hover,.drop:active{transform:translateY(-2px);box-shadow:0 12px 24px -16px #062a2199;background:#e9f3ef}
+button,#xdl{position:relative;overflow:hidden;background:linear-gradient(135deg,#12604b,#062a21);color:#fff;border:1px solid #062a21;padding:11px 16px;border-radius:999px;font-weight:600;font-size:13px;margin:10px 6px 0 0;cursor:pointer;box-shadow:0 8px 18px -10px #062a21;transition:transform .2s,box-shadow .2s}
+button:after,#xdl:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);transition:left .6s}
+button:hover,#xdl:hover{transform:translateY(-2px);box-shadow:0 14px 24px -12px #062a21}button:hover:after,#xdl:hover:after{left:130%}button:active,#xdl:active{transform:scale(.96)}
+button.alt{background:#fff;color:var(--a);border-color:var(--a)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}th,td{border-bottom:1px solid var(--b);padding:9px 8px;text-align:left;white-space:nowrap}
+th{color:#fff;position:sticky;top:0;z-index:2;background:var(--a2);font-weight:600;letter-spacing:.04em}
+tbody tr{transition:background .2s}tbody tr:nth-child(even){background:#f6faf8}@media(hover:hover){tbody tr:hover{background:#eaf3ef}}
+.w{overflow:auto;max-height:72vh;margin-top:12px;border:1px solid var(--b);border-radius:12px}tr.sel,tbody tr.sel{background:#dcece5}
+.anim tr{animation:up .5s both}.anim tr:nth-child(2){animation-delay:.05s}.anim tr:nth-child(3){animation-delay:.1s}.anim tr:nth-child(4){animation-delay:.15s}.anim tr:nth-child(5){animation-delay:.2s}.anim tr:nth-child(n+6){animation-delay:.25s}
+.s{display:inline-block;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff}a{color:var(--a)}#xdl{color:#fff}.st{color:var(--m);font-size:12px;margin-top:8px;line-height:1.5}td input{width:84px;padding:5px 7px}td select{width:auto}
+#vb{background:var(--a2)!important;color:#fff!important;border-color:#fff!important;box-shadow:0 10px 26px -8px #062a21aa!important;padding:10px 18px!important}#vb.pop{animation:pop .5s}
+.w{overscroll-behavior:contain;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none}.w input{-webkit-user-select:text;user-select:text}
+.nav{display:flex;gap:6px;justify-content:flex-end;align-items:center}.nav button{margin-top:8px;padding:8px 18px}
+#st td{vertical-align:top}#st td.wrap{white-space:normal;min-width:220px}#st td div{margin-bottom:4px}.dnc{color:var(--r);font-weight:700}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes pop{40%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+</style></head><body>
+<h2>Dallas Wholesale Engine v3</h2>
+<div class="tag">Acquisitions desk</div>
+
+<div class="card"><b>Your session</b>
+<div class="st" id="ss">Import your files and a session link is created automatically.</div>
+<button onclick="copyLink()">Copy session link</button><button class="alt" onclick="backupSession()">Save backup file</button><label for="fb" style="display:inline-block;color:var(--a);border:1px solid var(--a);border-radius:999px;padding:11px 16px;font-weight:600;font-size:13px;cursor:pointer;margin-top:10px">Open backup file</label><input id="fb" type="file" accept=".json,application/json" hidden onchange="openBackup(this.files[0]);this.value=''">
+<div class="st">The link reopens this session on this device and browser only. To start clean, open the address without the part after #. Backup files contain owner and contact details, so keep them private.</div></div>
+<div class="card"><b>Step 1 · 311 file (Dallas OpenData)</b>
+<label class="drop" for="f1">📂 <b>Tap to import the 311 CSV</b><br><span style="color:var(--m);font-size:12px">Applies your workflow: Code Compliance only, drops registration noise and units</span></label>
+<input id="f1" type="file" accept=".csv,.txt,text/csv,text/plain" hidden onchange="load311(this.files[0])">
+<div class="g">
+<div><label>Only violations in last N days (0 = all)</label><input id="dy" type="number" value="365"></div>
+<div><label>"Code Concern" types only?</label><select id="co"><option value="1">Yes</option><option value="0">No, keep all</option></select></div>
+</div><div class="st" id="s1"></div></div>
+
+<div class="card"><b>Step 2 · DCAD bulk files (free, replaces manual lookups)</b>
+<div class="st" style="margin:4px 0">On dallascad.org → Data Products, download the newest <i>Certified Data Files</i> zip, unzip it in the Files app, then import the CSVs <b>in this order</b>: account/owner file first, then the appraisal-value file, then the residential-detail file. Pick them all at once or one by one.</div>
+<label class="drop" for="f2">🏛️ <b>Tap to import DCAD CSV file(s)</b></label>
+<input id="f2" type="file" accept=".csv,.txt" multiple hidden onchange="loadDcad(this.files)">
+<div class="st" id="s2"></div></div>
+
+<div class="card"><b>Step 2b · LIVE parcel lookup (no download)</b>
+<div class="st" style="margin:4px 0">Queries a public Dallas parcel service built from DCAD data and matches your 311 addresses automatically. Use this instead of Step 2.</div>
+<label>Parcel service URL</label><input id="sv" value="https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/DallasTaxParcels/FeatureServer/0">
+<label style="margin-top:6px">Look up top N leads (by violations, respects filters in Step 4)</label><input id="ln" type="number" value="150">
+<button onclick="liveDcad()">Look up live</button><div class="st" id="s2b">Status will appear here.</div></div>
+
+<div class="card dark"><b>Step 3 · Deal assumptions</b> (recalculates live)<div class="g" id="as"></div></div>
+
+<div class="card"><b>Step 4 · Lead board</b>
+<div class="g"><div><label>Show</label><select id="fl" onchange="render()"><option value="">All leads</option><option value="g">GREEN only</option><option value="a">Absentee only</option><option value="ag">Absentee + GREEN</option><option value="s">Single-family only</option><option value="d">Complete data only (sqft + value)</option><option value="v">Confirmed with my ARV</option><option value="h">Hide failed (my ARV)</option></select></div>
+<div><label>Min violations</label><input id="mv" type="number" value="3" onchange="render()"></div>
+<div><label>Max violations (hides apartments/commercial)</label><input id="xv" type="number" value="30" onchange="render()"></div>
+<div><label>ZIP filter</label><input id="zp" onchange="render()"></div>
+<div><label>Skip-trace export: how many leads</label><input id="sn" type="number" value="100"></div>
+<div><label>Rows to display (more = slower)</label><input id="rn" type="number" value="300" onchange="render(true)"></div></div>
+<button onclick="render()">Re-sort list</button><button onclick="exportViable()">Export viable leads</button><button onclick="exportSheet()">Call sheet</button><button onclick="clearViable()">Clear viable</button><button onclick="exportWorked()">⬇ Worked viable leads (skip trace)</button><button onclick="stExport()">Skip-trace export</button><button onclick="exp()">Export CSV</button><div class="st" id="s3"></div>
+<div class="nav"><button class="alt" onclick="pan('w1',-1)">◀ Columns</button><button class="alt" onclick="pan('w1',1)">Columns ▶</button></div>
+<div class="w" id="w1"><table><thead><tr><th>Score</th><th>Address</th><th>Viol</th><th>Last</th><th>Owner</th><th>Absentee?</th><th>Mailing</th><th>DCAD value</th><th>SqFt</th><th>Yr</th><th>Class</th><th>DCAD accts</th><th>ARV (type comps)</th><th>Rehab tier</th><th>Rehab</th><th>Investor max</th><th>Your max contract</th><th>Spread</th><th>Verdict</th><th>Tax delinq?</th><th>Links</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div class="card"><b>Step 5 · Skip-traced leads</b>
+<label class="drop" for="f5">📇 <b>Tap to import your skip-trace results (CSV)</b><br><span style="color:var(--m);font-size:12px">Matched to your original leads by property address</span></label>
+<input id="f5" type="file" accept=".csv,.txt,text/csv,text/plain" hidden onchange="loadSkip(this.files[0]);this.value=''">
+<div class="st" id="s5"></div>
+<div class="st">Before calling or texting, check numbers against Do Not Call lists. A number with no DNC mark is not confirmed safe.</div>
+<div class="nav"><button class="alt" onclick="pan('w5',-1)">◀ Columns</button><button class="alt" onclick="pan('w5',1)">Columns ▶</button></div>
+<div class="w" id="w5"><table><thead><tr><th>Score</th><th>Address</th><th>Owner</th><th>Phones</th><th>Emails</th><th>ARV</th><th>Max contract</th><th>Open offer</th><th>Viol</th><th>Absentee?</th><th>Mailing</th><th>Tax delinq?</th><th>Other info</th><th>Links</th></tr></thead><tbody id="st"></tbody></table></div>
+<button onclick="exportTraced()">Export skip-traced leads</button><button class="alt" onclick="clearSkip()">Clear skip-traced</button></div>
+<div class="card" id="xp" style="display:none;border-color:var(--g)"><div id="xmsg" style="font-weight:700;font-size:15px"></div><div class="st" id="xnote"></div>
+<button onclick="shareCsv()">Save / Share file</button><a id="xdl" style="display:inline-block;background:var(--a);color:#fff;padding:9px 12px;border-radius:6px;font-weight:700;margin:8px 6px 0 0;text-decoration:none">Download file</a><button onclick="copyCsv()">Copy CSV text</button>
+<div class="w" style="max-height:220px;margin-top:8px"><table><thead><tr><th>Property address</th><th>Owner</th><th>ARV</th><th>Max contract</th></tr></thead><tbody id="xtb"></tbody></table></div>
+<label style="margin-top:8px">CSV text (BatchData column order)</label><textarea id="xta" readonly style="width:100%;height:100px;background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:6px;box-sizing:border-box;font-size:12px"></textarea></div>
+<div class="card" id="sc" style="display:none"><b>Deal desk</b><div id="sct" style="margin-top:6px;line-height:1.5"></div></div>
+
+<div id="vb" style="position:fixed;right:10px;bottom:10px;z-index:50;background:var(--c);border:1px solid var(--g);color:var(--t);border-radius:20px;padding:8px 14px;font-weight:700;font-size:13px;box-shadow:0 2px 10px #000a">✅ 0 viable saved</div>
+<script>
+const A={arvm:[1,'DCAD value → ARV multiplier (rough until you type comps)'],rule:[.70,'Max % of ARV (70% rule)'],sell:[.08,'Resale costs % ARV'],buy:[.02,'Investor buy closing % of price'],hold:[5,'Hold months'],tax:[.023,'Annual tax rate (verify)'],ins:[200,'Insurance $/mo'],util:[250,'Utilities $/mo'],cont:[.10,'Rehab contingency'],pp:[.15,'Investor profit % ARV'],pm:[20000,'Min investor profit $'],ltc:[.85,'Hard-money loan % of cost (0 = cash)'],pts:[.02,'Loan points'],rate:[.12,'Loan APR'],fee:[12000,'Your assignment fee $'],va:[750,'Rehab $ per violation'],spread:[25000,'Green: min ARV − investor max'],opn:[.80,'Open at % of max'],tgt:[.90,'Target % of max']};
+const $=id=>document.getElementById(id),gv=k=>parseFloat($('a_'+k).value)||0;
+$('as').innerHTML=Object.entries(A).map(([k,v])=>`<div><label>${v[1]}</label><input id="a_${k}" type="number" step="any" value="${v[0]}" onchange="render()"></div>`).join('');
+const f=n=>n==null||isNaN(n)?'—':(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString(),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),enc=encodeURIComponent;
+const SUF={STREET:'ST',DRIVE:'DR',ROAD:'RD',AVENUE:'AVE',BOULEVARD:'BLVD',LANE:'LN',COURT:'CT',CIRCLE:'CIR',PLACE:'PL',TRAIL:'TRL',PARKWAY:'PKWY',NORTH:'N',SOUTH:'S',EAST:'E',WEST:'W'};
+const nk=a=>String(a||'').toUpperCase().split(',')[0].replace(/[.#]/g,' ').replace(/\s+/g,' ').trim().split(' ').map(w=>SUF[w]||w).join(' ');
+let L=[],byKey=new Map(),acc=new Map(),sel=-1;
+
+function csv(t){const r=[];let row=[],x='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){x+='"';i++}else q=false}else x+=c}else if(c=='"')q=true;else if(c==','){row.push(x);x=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(x);r.push(row);row=[];x=''}else x+=c}
+if(x||row.length){row.push(x);r.push(row)}const h=r[0].map(s=>s.trim().toLowerCase());return r.slice(1).filter(z=>z.length>1).map(z=>Object.fromEntries(h.map((k,i)=>[k,(z[i]||'').trim()])))}
+const split=s=>{const r=[];let x='',q=0;for(const c of s){if(c=='"')q=!q;else if(c==','&&!q){r.push(x);x=''}else x+=c}r.push(x);return r.map(v=>v.trim())};
+async function stream(file,hdr,row){const CH=8e6;let off=0,carry='',h=null;const go=ls=>{for(const ln of ls){if(!ln)continue;const c=split(ln);if(!h){h=c.map(x=>x.trim().toLowerCase());hdr(h)}else row(c)}};
+while(off<file.size){const t=carry+await file.slice(off,off+CH).text();off+=CH;const ls=t.split(/\r?\n/);carry=off<file.size?ls.pop():'';go(ls);$('s2').textContent=`Reading ${file.name}… ${Math.min(100,Math.round(off/file.size*100))}%`;await new Promise(r=>setTimeout(r))}if(carry)go([carry])}
+
+async function load311(file){if(!file)return;$('s1').textContent='Reading…';const rows=csv((await file.text()).replace(/^\uFEFF/,''));if(!rows.length)return $('s1').textContent='Empty file.';
+const ks=Object.keys(rows[0]),pk=re=>ks.find(k=>re.test(k));
+const ak=ks.includes('address')?'address':pk(/address|street|location/),tk=ks.find(k=>rows.slice(0,3000).some(r=>/code concern|registration/i.test(r[k]||'')))||pk(/service.?request.?type|^type/),dk=pk(/created|opened/)||pk(/date/),sk=pk(/status/),pt=pk(/department/);
+if(!ak)return $('s1').textContent='No address column. Columns: '+ks.join(', ');
+const days=+$('dy').value||0,cut=days?Date.now()-days*864e5:0,co=$('co').value==='1';
+const m=new Map(),sk2={dept:0,reg:0,unit:0,old:0,type:0};
+for(const r of rows){const a=r[ak];if(!a)continue;
+if(pt&&!/code/i.test(r[pt]||'')){sk2.dept++;continue}
+const ty=r[tk]||'';if(/registration/i.test(ty)){sk2.reg++;continue}if(co&&tk&&!/code concern/i.test(ty)){sk2.type++;continue}
+if(/(^|\s)(APT|APARTMENT|SUITE|STE|UNIT|BLDG|COMMERCIAL)(\s|\.|,|$)|#/i.test(a.split(',')[0])){sk2.unit++;continue}
+const d=dk?pd(r[dk]):NaN;if(cut&&d&&d<cut){sk2.old++;continue}
+const key=nk(a),o=m.get(key)||{key,addr:a.toUpperCase(),viol:0,last:0,open:0,tier:'auto'};o.viol++;if(d>o.last)o.last=d;if(sk&&!/closed|resolved|complete|cancel/i.test(r[sk]||''))o.open++;m.set(key,o)}
+saveSession();SID='';L=[...m.values()];byKey=m;acc=new Map();L.forEach(l=>{try{const j=localStorage.getItem('ed:'+l.key);if(j){const e=JSON.parse(j);if(e.a)l.arvO=e.a;if(e.s){l.sqft=e.s;l.sqftEd=1}if(e.t)l.tier=e.t;if(e.x)l.touched=1}else{const a=localStorage.getItem('arv:'+l.key);if(a){l.arvO=+a;l.touched=1}}if(localStorage.getItem('dq:'+l.key))l.delq=true}catch(e){}});
+$('s1').textContent=`[date col: ${dk||'none'}, type col: ${tk||'none'}] ${rows.length} rows → ${L.length} unique addresses. Dropped: ${sk2.dept} non-Code-Compliance, ${sk2.reg} registration, ${sk2.type} other types, ${sk2.unit} units/commercial, ${sk2.old} older than ${days}d.`+(pt?'':' (No Department column found, department filter skipped.)');$('tb').classList.add('anim');render();setTimeout(()=>$('tb').classList.remove('anim'),900)}
+
+async function loadDcad(files){if(!L.length)return $('s2').textContent='Import the 311 file first.';
+for(const file of files){let m=null,hh=[],rows=0,rej=0;
+await stream(file,h=>{hh=h;const g=re=>h.findIndex(x=>re.test(x));m={ac:g(/^account_?num|^acct/),num:g(/^street_?num/),nm:g(/^full_street_?name|^street_?name/),ow:g(/^owner_name1|^owner_name/),biz:g(/^biz_name/),ma:g(/^owner_address_line1|^owner_addr|^mail_?addr/),mc:g(/^owner_city/),ms:g(/^owner_state/),mz:g(/^owner_zip/),val:g(/^tot_val|^total_val|^total_market|^market_val/),ay:g(/^apprais.*yr|^tax_?yr/),sf:g(/living_?area|^tot_main|main_?area|^gla|sq_?ft|^tot_.*area/),ml:h.reduce((a,x,i)=>/^owner_address_line\d/.test(x)?[...a,i]:a,[]),yr:g(/^yr_?built|^year_?built|^act_?yr/),hs:g(/hs_?exempt|^homestead/),sp:g(/^sptd|state_?cd|state_?class/),pz:g(/^property_?zip|^situs_?zip|^prop.*zip/)}},
+c=>{if(m.ac<0)return;const ac=c[m.ac];let l=acc.get(ac);
+if(!l&&m.num>=0&&m.nm>=0){l=byKey.get(nk(c[m.num]+' '+c[m.nm]));if(l&&m.pz>=0&&c[m.pz]){const lz=(l.addr.match(/\b\d{5}\b/)||[''])[0];if(lz&&String(c[m.pz]).slice(0,5)!==lz){l=null;rej++}}if(l){l.acct=ac;if(!acc.has(ac))l.nacct=(l.nacct||0)+1;acc.set(ac,l)}}
+if(!l)return;rows++;
+if(m.ow>=0||m.biz>=0){const b=m.biz>=0?c[m.biz]:'',o=b||(m.ow>=0?c[m.ow]:'');if(o){l.owner=o;l.ent=!!b||/\b(LLC|INC|LP|LTD|CORP|TRUST|HOLDINGS|PROPERTIES|INVESTMENTS)\b/i.test(o)}}
+if(m.ma>=0&&c[m.ma]){l.mail=c[m.ma];l.mst=m.ms>=0?c[m.ms]:'';l.mcs=[m.mc>=0?c[m.mc]:'',l.mst,m.mz>=0?c[m.mz]:''].join(' ').trim()}
+if(m.ml&&m.ml.length){const ls=m.ml.map(i=>c[i]).filter(Boolean);if(ls.length){l.mail=ls.join(' ');l.mstreet=ls.find(x=>/^\d/.test(x)||/^P\.?\s?O\.?\s?BOX/i.test(x))||'';l.mcity=m.mc>=0?c[m.mc]:'';l.mzip=m.mz>=0?c[m.mz]:'';if(m.ms>=0&&c[m.ms])l.mst=c[m.ms];if(!l.mcs)l.mcs=[m.mc>=0?c[m.mc]:'',l.mst||''].join(' ').trim()}}
+if(m.sp>=0&&c[m.sp])l.sptd=c[m.sp];
+if(m.val>=0&&c[m.val]){const y=m.ay>=0?+c[m.ay]:0;if(y>=(l.vy||0)){l.val=+c[m.val];l.vy=y}}
+if(m.sf>=0&&+c[m.sf]>0&&!l.sqftEd)l.sqft=Math.max(l.sqft||0,+c[m.sf]);
+if(m.yr>=0&&+c[m.yr]>1800)l.yr=+c[m.yr];
+if(m.hs>=0&&c[m.hs]&&!/^(0|n|no)$/i.test(c[m.hs]))l.hs=1});
+const n=k=>L.filter(l=>l[k]).length;
+$('s2').textContent=`${file.name}: matched ${rows} rows (skipped ${rej} with a different ZIP). Columns read: ${Object.entries(m).filter(e=>typeof e[1]==='number'&&e[1]>=0).map(e=>e[0]+'='+hh[e[1]]).join(', ')}. Leads now holding — owner ${n('owner')}, mailing ${n('mail')}, value ${n('val')}, sqft ${n('sqft')}, year ${n('yr')}. If a count is 0 after importing the right file, send me that file's header row.`;render()}}
+
+const SFX=new Set(['ST','DR','RD','AVE','BLVD','LN','CT','CIR','PL','TRL','PKWY','WAY','HWY','FWY','TER','LOOP','PASS','PT','XING','EXPY']),DIR=new Set(['N','S','E','W','NE','NW','SE','SW']);
+const core=s=>{let w=nk(s).split(' ').filter(Boolean);if(w.length>1&&DIR.has(w[0]))w.shift();if(w.length>1&&SFX.has(w[w.length-1]))w.pop();return w.join(' ')};
+const pd=s=>{let d=Date.parse(s);if(!isNaN(d))return d;const m=String(s).match(/(\d+)\/(\d+)\/(\d{4})/);return m?new Date(+m[3],+m[1]-1,+m[2]).getTime():NaN};
+const ST2=t=>{$('s2').textContent=t;$('s2b').textContent=t};
+async function liveDcad(){if(!L.length)return ST2('Import the 311 file first.');
+const base=$('sv').value.trim().replace(/\/$/,'');
+try{ST2('Reading parcel layer…');const meta=await(await fetch(base+'?f=json')).json();if(meta.error)throw new Error(meta.error.message||'service error');
+const fs=meta.fields||[],nm=fs.map(x=>x.name),fd=(re,ex)=>nm.find(n=>re.test(n.toLowerCase())&&!(ex&&ex.test(n.toLowerCase())));
+const F={num:fd(/^st_?num|^situs_?num|^street_?num/),nm:fd(/^st_?name|^situs_?street|^street_?name|^full_street/),own:fd(/taxpaname1|owner_?name1|^owner/),biz:fd(/^biz_?name/),ma:fd(/taxpaaddr|mail.*addr|owner_?address_?line1|owner_?addr/,/situs|^st_|^site/),mc:fd(/taxpacity|owner_?city|mail.*city/),ms:fd(/taxpastate|owner_?state|mail.*state/),val:fd(/^tot_?val|total_?val|totalval|totval|market/),sf:fd(/tot_main_area|bldg.?sq|living|sq_?ft|gba|total_?area/),yr:fd(/yr_?built|year_?built|yrblt|yr_blt|act_?yr/),hs:fd(/hmstd|homestead|hs_?ex/),zp:fd(/zip/,/owner|mail|tax/)};
+if(!F.num||!F.nm)return ST2('Could not find street number/name fields. Fields: '+nm.join(', '));
+const numeric=/Integer|Double|Single/.test((fs.find(x=>x.name===F.num)||{}).type||'');
+const q=L.filter(l=>l.viol>=(+$('mv').value||0)&&l.viol<=(+$('xv').value||99999)&&(!$('zp').value.trim()||l.addr.includes($('zp').value.trim()))).sort((a,b)=>b.viol-a.viol||b.last-a.last).slice(0,+$('ln').value||150);
+const idx=new Map();q.forEach(l=>{const w=nk(l.addr).split(' ');l.zipc=(l.addr.match(/\b\d{5}\b/)||[''])[0];l.n=w[0];l.c=core(w.slice(1).join(' '));if(l.c)idx.set(l.n+'|'+l.c,l)});
+let done=0,hit=0;const B=20,list=[...idx.values()];
+for(let i=0;i<list.length;i+=B){const b=list.slice(i,i+B);
+const where=b.map(l=>`(${F.num}=${numeric?+l.n:"'"+l.n+"'"} AND UPPER(${F.nm}) LIKE '%${l.c.replace(/'/g,"''")}%')`).join(' OR ');
+const r=await(await fetch(base+'/query',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({where,outFields:'*',returnGeometry:'false',f:'json',resultRecordCount:'2000'})})).json();
+if(r.error)throw new Error(r.error.message||'query error');
+for(const ft of r.features||[]){const a=ft.attributes,l=idx.get(String(a[F.num]).trim()+'|'+core(a[F.nm]));if(!l||l.live||(F.zp&&a[F.zp]&&l.zipc&&String(a[F.zp]).slice(0,5)!==l.zipc))continue;l.live=1;hit++;
+const g=k=>F[k]?a[F[k]]:null;const o=(g('biz')||g('own')||'').toString().trim();
+if(o){l.owner=o;l.ent=!!g('biz')||/\b(LLC|INC|LP|LTD|CORP|TRUST|HOLDINGS|PROPERTIES|INVESTMENTS)\b/i.test(o)}
+if(g('ma')){l.mail=String(g('ma')).trim();l.mst=g('ms')?String(g('ms')).trim():'';l.mcs=[g('mc'),l.mst].filter(Boolean).join(' ')}
+if(+g('val')>0)l.val=+g('val');if(+g('sf')>0)l.sqft=+g('sf');if(+g('yr')>1800)l.yr=+g('yr');if(F.hs&&+g('hs')>0)l.hs=1}
+done+=b.length;ST2(`Looked up ${done}/${list.length}… matched ${hit}`);await new Promise(r=>setTimeout(r))}
+const n=k=>q.filter(l=>l[k]).length;
+ST2(`Live lookup done: matched ${hit}/${list.length}. Owner ${n('owner')}, mailing ${n('mail')}, value ${n('val')}, sqft ${n('sqft')}, year ${n('yr')}. Layer fields used: ${Object.entries(F).filter(e=>e[1]).map(e=>e[0]+'='+e[1]).join(', ')}. Missing items need the bulk file or manual entry.`);render()}
+catch(e){ST2('Live lookup failed: '+e.message+'. If it says "Failed to fetch", this viewer blocks outside requests; open the file in Safari or Chrome.')}}
+const base=l=>l.yr>=2000?25:l.yr>=1980?35:l.yr>=1960?45:55;
+function absent(l){if(!l.mail)return null;if(l.mst&&!/^(TX|TEXAS)$/i.test(l.mst.trim()))return true;const s=l.mstreet!==undefined?l.mstreet:l.mail;if(!s)return null;const k=nk(s);if(/^(PO|P O) BOX/.test(k))return true;return k.split(' ').slice(0,2).join(' ')!==l.key.split(' ').slice(0,2).join(' ')}
+function calc(l){const est=l.val?l.val*gv('arvm'):0,arv=l.arvO||est;if(!arv||!l.sqft)return null;
+const psf=l.tier==='auto'?base(l):+l.tier,rehab=(psf*l.sqft+l.viol*gv('va'))*(1+gv('cont')),sell=arv*gv('sell'),hm=gv('hold'),hold=hm*(arv*gv('tax')/12+gv('ins')+gv('util')),profit=Math.max(gv('pp')*arv,gv('pm')),fin=gv('ltc')*(gv('pts')+gv('rate')*hm/12);
+const P=(arv-sell-hold-rehab-profit-fin*rehab)/(1+gv('buy')+fin),rule=arv*gv('rule')-rehab,inv=Math.min(P,rule),max=inv-gv('fee'),spread=arv-inv;
+return{arv,est:!l.arvO,rehab,sell,hold,profit,finc:fin*(Math.max(inv,0)+rehab),P,rule,inv,max,spread,open:max*gv('opn'),tgt:max*gv('tgt'),green:max>0&&spread>=gv('spread')}}
+function score(l,c){let s=35;const ab=absent(l);if(ab===true){s+=25;if(l.mst&&!/^(TX|TEXAS)$/i.test(l.mst.trim()))s+=8}if(l.hs)s-=10;if(l.ent)s-=3;
+s+=Math.min(l.viol,6)*3;if(l.last){const d=(Date.now()-l.last)/864e5;s+=d<=90?8:d<=180?4:0}if(l.open)s+=6;if(l.delq)s+=15;
+if(l.sptd&&!/^A/i.test(l.sptd))s-=30;if(l.nacct>=3)s-=50;if(c)s+=c.green?12:c.max<=0?-40:0;return Math.max(0,Math.min(100,Math.round(s)))}
+
+const clean=v=>String(v??'').replace(/[&%#"]/g,' ').replace(/\s+/g,' ').trim();
+const nmSplit=o=>{const t=String(o||'').replace(/[&,]/g,' ').replace(/\b(JR|SR|II|III|IV)\b/g,'').split(/\s+/).filter(Boolean);return[t[1]||'',t[0]||'']};
+const getV=()=>{try{return JSON.parse(localStorage.getItem('viable')||'{}')}catch(e){return{}}},setV=V=>{try{localStorage.setItem('viable',JSON.stringify(V))}catch(e){}};
+function snap(l,c,o){const a=l.addr.split(',').map(x=>x.trim()),[f,n]=(l.ent||/LIFE EST|EST OF|ESTATE|TRUST/i.test(l.owner||''))?['','']:nmSplit(l.owner);return{fn:f,ln:n,pa:a[0],pc:a[1]||'DALLAS',ps:a[2]||'TX',pz:a[3]||'',ma:l.mstreet||'',mc:l.mcity||'',ms:/^TEXAS$/i.test(l.mst||'')?'TX':(l.mst||''),mz:l.mzip||'',own:l.owner||'',sq:l.sqft,arv:Math.round(c.arv),reh:Math.round(c.rehab),max:Math.round(c.max),op:Math.round(c.open),tg:Math.round(c.tgt),ex:o&&o.ex,mf:l.mstreet||l.mail||'',mcy:l.mcity||String(l.mcs||'').replace(l.mst||'','').trim(),ab:absent(l)===true?'Yes':absent(l)===false?'No':'',sc:score(l,c),vi:l.viol,last:l.last?new Date(l.last).toISOString().slice(0,10):'',yr:l.yr,val:l.val,src:c.est?'DCAD estimate':'My ARV',inv:Math.round(c.inv),spr:Math.round(c.spread),ent:l.ent?'Entity':'Individual',hs:l.hs?'Yes':'No',dq:l.delq?'Yes':'No',acct:l.acct||''}}
+function syncAll(){const V=getV();let ch=0;for(const l of L){if(!l.touched)continue;const c=calc(l);if(c&&c.green&&!(l.nacct>=3)){V[l.key]=snap(l,c,V[l.key]);ch=1}else if(V[l.key]){delete V[l.key];ch=1}}if(ch)setV(V);const v=Object.values(V);const b=$('vb'),t=`✅ ${v.length} viable saved`;if(b.textContent!==t){b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
+let lastCsv='',lastName='';
+function showExport(name,rows,ls,title){lastName=name;lastCsv=rows.map(r=>r.map(v=>`"${clean(v)}"`).join(',')).join('\n');
+const url=URL.createObjectURL(new Blob([lastCsv],{type:'text/csv'}));$('xp').style.display='block';
+$('xmsg').textContent=`✅ ${title} successfully exported: ${ls.length} lead${ls.length==1?'':'s'}`;$('xmsg').style.color='var(--g)';
+$('xnote').textContent=`File: ${name}. If nothing downloaded automatically, tap Save / Share file or Download file below. You can also copy the text at the bottom.`;
+$('xdl').href=url;$('xdl').download=name;$('xdl').style.display='inline-block';$('xta').value=lastCsv;
+$('xtb').innerHTML=ls.map(x=>`<tr><td>${esc(x.pa)}</td><td>${esc(x.own)}</td><td>${f(x.arv)}</td><td>${f(x.max)}</td></tr>`).join('');
+try{const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+$('xp').scrollIntoView()}
+function exportViable(){syncAll();const ls=Object.values(getV());
+if(!ls.length){$('xp').style.display='block';$('xmsg').textContent='No viable leads saved yet.';$('xmsg').style.color='var(--r)';$('xnote').textContent='Edit a lead (ARV, SqFt or Rehab tier) and keep it green, and it saves here automatically.';$('xdl').style.display='none';$('xta').value='';$('xtb').innerHTML='';$('xp').scrollIntoView();return}
+showExport('batchdata-viable-leads.csv',[['First Name','Last Name','Property Address','Property City','Property State','Property Zip','Mailing Address','Mailing City','Mailing State','Mailing Zip'],...ls.map(x=>[x.fn,x.ln,x.pa,x.pc,x.ps,x.pz,x.ma,x.mc,x.ms,x.mz])],ls,'Viable leads')}
+function exportSheet(){syncAll();const ls=Object.values(getV());if(!ls.length){exportViable();return}
+showExport('viable-call-sheet.csv',[['Property Address','City','Zip','Owner','SqFt','ARV','Rehab','Open','Target','Max Contract'],...ls.map(x=>[x.pa,x.pc,x.pz,x.own,x.sq,x.arv,x.reh,x.op,x.tg,x.max])],ls,'Call sheet')}
+function exportWorked(){syncAll();const ls=Object.values(getV());if(!ls.length){exportViable();return}
+ls.sort((a,b)=>(b.sc||0)-(a.sc||0));
+showExport('skiptrace-worked-viable-leads.csv',[['Address','City','State','Zip','First Name','Last Name','Owner','Owner Type','Mailing Address','Mailing City','Mailing State','Mailing Zip','Absentee','Score','Violations','Last Violation','SqFt','Year Built','DCAD Value','ARV','ARV Source','Rehab','Investor Max','Max Contract','Open Offer','Target Offer','Spread','Homestead','Tax Delinquent','DCAD Account'],...ls.map(x=>[x.pa,x.pc,(String(x.ps).match(/^[A-Z]+/i)||['TX'])[0],x.pz||(String(x.ps).match(/\d{5}/)||[''])[0],x.fn,x.ln,x.own,x.ent,x.mf||x.ma,x.mcy||x.mc,x.ms,x.mz,x.ab,x.sc,x.vi,x.last,x.sq,x.yr,x.val,x.arv,x.src,x.reh,x.inv,x.max,x.op,x.tg,x.spr,x.hs,x.dq,x.acct])],ls,'Worked viable leads')}
+async function shareCsv(){try{const file=new File([lastCsv],lastName,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:lastName})}else{$('xnote').textContent='File sharing is not supported in this browser. Use Download file or Copy CSV text.'}}catch(e){if(e.name!=='AbortError')$('xnote').textContent='Sharing failed. Use Download file or Copy CSV text.'}}
+async function copyCsv(){try{await navigator.clipboard.writeText(lastCsv);$('xnote').textContent='CSV text copied. Paste it into a new file named '+lastName+' if needed.'}catch(e){$('xta').focus();$('xta').select();try{document.execCommand('copy');$('xnote').textContent='CSV text copied.'}catch(e2){$('xnote').textContent='Select the text box below and copy it manually.'}}}
+function clearViable(){if(!confirm('Clear the saved viable list? This also forgets your typed ARV, sqft and rehab edits.'))return;setV({});L.forEach(l=>{try{localStorage.removeItem('ed:'+l.key)}catch(e){}l.touched=0});render(true)}
+function setF(i,k,v){const l=L[i];l[k]=v===''?undefined:(k==='tier'?v:+v||0);if(k==='sqft')l.sqftEd=1;if(k==='arvO'||k==='sqft'||k==='tier'){l.touched=1;try{localStorage.setItem('ed:'+l.key,JSON.stringify({a:l.arvO,s:l.sqftEd?l.sqft:undefined,t:l.tier,x:1}))}catch(e){}}render(true)}
+function setDelq(i,v){L[i].delq=v;try{v?localStorage.setItem('dq:'+L[i].key,'1'):localStorage.removeItem('dq:'+L[i].key)}catch(e){}render(true)}
+let FR=null;
+function render(keep){const mv=+$('mv').value||0,zp=$('zp').value.trim(),fl=$('fl').value;
+const all=L.map((l,i)=>{const c=calc(l);return{l,i,c,s:score(l,c),ab:absent(l)}});let R=keep&&FR?FR.map(i=>all[i]):all.filter(r=>r.l.viol>=mv&&r.l.viol<=(+$('xv').value||99999)&&(!zp||r.l.addr.includes(zp))&&(!fl.includes('g')||(r.c&&r.c.green))&&(!fl.includes('a')||r.ab===true)&&(fl!=='s'||(!(r.l.nacct>=3)&&(!r.l.sptd||/^A/i.test(r.l.sptd))))&&(fl!=='d'||(r.l.sqft&&r.l.val))&&(fl!=='v'||(r.l.touched&&r.c&&r.c.green))&&(fl!=='h'||!(r.l.touched&&!(r.c&&r.c.green)))).sort((a,b)=>b.s-a.s||b.l.viol-a.l.viol);if(!(keep&&FR))FR=R.map(r=>r.i);
+const nOk=R.filter(r=>r.l.touched&&r.c&&r.c.green).length,nTh=R.filter(r=>r.l.touched&&r.c&&!r.c.green&&r.c.max>0).length,nNo=R.filter(r=>r.l.touched&&!(r.c&&r.c.max>0)).length;$('s3').textContent=`${R.length} leads (top ${+$('rn').value||300} shown). With your own ARV: ✅ ${nOk} confirmed, ⚠️ ${nTh} thin, ❌ ${nNo} no longer viable. Rows stay in place while you edit; tap Re-sort to reorder.`;
+$('tb').innerHTML=R.slice(0,+$('rn').value||300).map(({l,i,c,s,ab})=>{const vd=l.nacct>=3?'cx':l.touched?(c&&c.green?'ok':c&&c.max>0?'thin':'fail'):'';const col=s>=70?'var(--g)':s>=50?'var(--y)':'var(--r)',st=l.addr.split(',')[0];
+const tier=`<select onchange="setF(${i},'tier',this.value)">${[['auto','Auto'],[25,'Light 25'],[45,'Mid 45'],[70,'Heavy 70'],[100,'Gut 100']].map(o=>`<option value="${o[0]}"${l.tier==o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+const nm=l.owner?(l.ent?`<a target="_blank" href="https://opencorporates.com/companies?q=${enc(l.owner)}&jurisdiction_code=us_tx">Entity lookup</a>`:`<a target="_blank" href="https://www.truepeoplesearch.com/results?name=${enc(l.owner)}&citystatezip=Dallas%2C%20TX">Skip trace</a>`):'';
+return`<tr class="${i===sel?'sel':''}" style="${(vd==='fail'||vd==='cx')?'opacity:.45;box-shadow:inset 4px 0 var(--r)':vd==='ok'?'box-shadow:inset 4px 0 var(--g)':vd==='thin'?'box-shadow:inset 4px 0 var(--y)':''}"><td onclick="pick(${i})"><span class="s" style="background:${col}">${s}</span> ${c&&c.green?'🟢':''}</td><td onclick="pick(${i})"><b>${esc(st)}</b></td><td>${l.viol}</td><td>${l.last?new Date(l.last).toLocaleDateString():'—'}</td><td>${esc(l.owner||'—')}${l.ent?' (entity)':''}${l.hs?' 🏠':''}</td><td>${ab===true?'<b style="color:var(--g)">ABSENTEE</b>':ab===false?'Same addr':'—'}</td><td>${esc((l.mail||'')+' '+(l.mcs||''))}</td><td>${f(l.val)}</td><td><input type="number" value="${l.sqft||''}" onchange="setF(${i},'sqft',this.value)"></td><td>${l.yr||'—'}</td><td>${esc(l.sptd||'—')}</td><td>${l.nacct||'—'}</td><td><input type="number" value="${l.arvO||''}" placeholder="${c&&c.est?Math.round(c.arv):''}" onchange="setF(${i},'arvO',this.value)"></td><td>${tier}</td><td>${c?f(c.rehab):'—'}</td><td>${c?f(c.inv):'—'}</td><td><b>${c?f(c.max):'—'}</b></td><td>${c?f(c.spread):'—'}</td><td>${vd==='cx'?'🏢 COMPLEX: skip':vd==='ok'?'✅ CONFIRMED'+(l.arvO?'':' (est. ARV)'):vd==='thin'?'⚠️ THIN':vd==='fail'?'❌ NO LONGER VIABLE':'<span style="color:var(--m)">est. only</span>'}</td><td><input type="checkbox" style="width:auto" ${l.delq?'checked':''} onchange="setDelq(${i},this.checked)"></td><td><a target="_blank" href="https://www.dallascad.org/searchaddr.aspx">DCAD</a> <a target="_blank" href="https://www.zillow.com/homes/${enc(l.addr)}_rb/">Comps</a> <a target="_blank" href="https://www.google.com/maps/search/${enc(l.addr)}">Map</a> ${nm} <a target="_blank" href="https://www.truepeoplesearch.com/resultaddress?streetaddress=${enc(st)}&citystatezip=Dallas%2C%20TX">Addr trace</a></td></tr>`}).join('')||'<tr><td colspan="18">Import the 311 file above.</td></tr>';
+syncAll();if(sel>=0)desk(sel)}
+function pick(i){sel=i;render(true);$('sc').scrollIntoView()}
+function desk(i){const l=L[i],c=calc(l);$('sc').style.display='block';
+if(!c)return $('sct').innerHTML='<p>Needs DCAD value + sqft (or type ARV and sqft) to run the math.</p>';
+const row=(a,b)=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--b)"><span>${a}</span><b>${b}</b></div>`;
+$('sct').innerHTML=`<p><b>${esc(l.addr)}</b>${l.nacct>=3?'<span style="color:var(--r)"> ⚠ '+l.nacct+' DCAD accounts at this address: likely a condo or apartment complex, not a house.</span>':''} ${c.est?'<span style="color:var(--y)">· ARV is a rough DCAD estimate. Type real comps in the ARV column before offering.</span>':''}</p>`+row('ARV',f(c.arv))+row('− Resale costs',f(c.sell))+row('− Holding',f(c.hold))+row('− Rehab (incl. contingency)',f(c.rehab))+row('− Investor profit',f(c.profit))+row('− Financing',f(c.finc))+row('Investor max (lower of detailed / 70% rule)',f(c.inv))+row('− Your assignment fee',f(gv('fee')))+row('Max contract price (walk-away)',f(c.max))+row('Open / Target',f(c.open)+' / '+f(c.tgt))+
+`<p><i>"Hi, is this ${esc((l.owner||'[Owner]').split(' ')[0])}? I'm [Name] with [Company], a local home buyer. I'm calling about ${esc(l.addr.split(',')[0])}. I buy houses as-is for cash and I'm often buying the right to purchase, which I may assign to another buyer, so I don't hold title. Would you consider about ${f(c.open)} with no repairs, no agents and no fees?"</i></p><p style="color:var(--m);font-size:12px">Texas: disclose in writing to the seller (before contract) and to your end buyer that you're selling only a contract interest, and never market the property itself. Have a Texas real estate attorney draft your contract and disclosures.</p>`}
+function stExport(){const n=+$('sn').value||100;if(!FR)render();
+const nm=o=>{const t=o.replace(/[&,]/g,' ').replace(/\b(JR|SR|II|III|IV)\b/g,'').split(/\s+/).filter(Boolean);return[t[1]||'',t[0]||'']};
+const ls=FR.map(i=>L[i]).filter(l=>l.owner&&!l.ent&&!/LIFE EST|EST OF|ESTATE|TRUST/i.test(l.owner)).slice(0,n);
+const h=['first_name','last_name','property_address','property_city','property_state','property_zip','mailing_address','mailing_city_state_zip','owner_as_listed','score'];
+const t=[h,...ls.map(l=>{const a=l.addr.split(',').map(x=>x.trim()),[f1,l1]=nm(l.owner);return[f1,l1,a[0],a[1]||'DALLAS',a[2]||'TX',a[3]||'',l.mstreet||l.mail||'',l.mcs||'',l.owner,score(l,calc(l))]})].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));el.download='skip-trace-upload.csv';el.click();$('s3').textContent=`Skip-trace file: ${ls.length} individual owners (entities, estates and trusts left out), in current board order.`}
+function exp(){const h=['score','address','violations','last','owner','absentee','mailing','dcad_value','sqft','year','arv','rehab','investor_max','max_contract','open','target','spread','green'];
+const t=[h,...L.map(l=>{const c=calc(l);return[score(l,c),l.addr,l.viol,l.last?new Date(l.last).toISOString().slice(0,10):'',l.owner,absent(l)===true?'Y':absent(l)===false?'N':'',(l.mail||'')+' '+(l.mcs||''),l.val,l.sqft,l.yr,c&&Math.round(c.arv),c&&Math.round(c.rehab),c&&Math.round(c.inv),c&&Math.round(c.max),c&&Math.round(c.open),c&&Math.round(c.tgt),c&&Math.round(c.spread),c&&c.green?'GREEN':'']})].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='leads.csv';a.click()}
+render();
+
+/* one-direction swiping for the lead tables */
+function lockScroll(el){let x,y,ax,vx=0,t=0,raf;
+const move=d=>{if(ax==='x')el.scrollLeft+=d;else{const b=el.scrollTop;el.scrollTop+=d;const rest=d-(el.scrollTop-b);if(Math.abs(rest)>1)window.scrollBy(0,rest)}};
+el.addEventListener('touchstart',e=>{cancelAnimationFrame(raf);const p=e.touches[0];x=p.clientX;y=p.clientY;ax='';vx=0;t=e.timeStamp},{passive:true});
+el.addEventListener('touchmove',e=>{if(e.touches.length>1)return;if(e.cancelable)e.preventDefault();const p=e.touches[0],dx=x-p.clientX,dy=y-p.clientY;
+if(!ax){if(Math.hypot(dx,dy)<8)return;ax=Math.abs(dx)>Math.abs(dy)?'x':'y'}const d=ax==='x'?dx:dy;move(d);vx=d/Math.max(8,e.timeStamp-t);t=e.timeStamp;x=p.clientX;y=p.clientY},{passive:false});
+el.addEventListener('touchend',e=>{if(!ax||e.timeStamp-t>80)return;let v=Math.max(-3,Math.min(3,vx))*16;const go=()=>{move(v);v*=.94;if(Math.abs(v)>.6)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)})}
+const pan=(id,dir)=>$(id).scrollBy({left:dir*$(id).clientWidth*.75,behavior:'smooth'});
+
+/* skip-traced leads */
+const getS=()=>{try{return JSON.parse(localStorage.getItem('skip')||'{}')}catch(e){return{}}};
+let S=getS();
+const saveS=()=>{try{localStorage.setItem('skip',JSON.stringify(S));return true}catch(e){return false}};
+const PH=/phone|mobile|landline|wireless|cell/,OURS=new Set('address,city,state,zip,first name,last name,owner,owner type,mailing address,mailing city,mailing state,mailing zip,absentee,score,violations,last violation,sqft,year built,dcad value,arv,arv source,rehab,investor max,max contract,open offer,target offer,spread,homestead,tax delinquent,dcad account'.split(','));
+const norm=h=>h.replace(/[_\-.]+/g,' ').replace(/\s+/g,' ').trim();
+const yes=v=>/^(y|yes|true|1|dnc)$/i.test(String(v).trim());
+function findCol(hs,exact,loose){for(const n of exact){const h=hs.find(k=>norm(k)===n);if(h)return h}return hs.find(k=>loose.test(norm(k)))}
+function original(key,zip){const same=o=>!zip||!o||String(o).slice(0,5)===zip;
+const v=getV()[key];if(v&&same((String(v.pz||v.ps).match(/\d{5}/)||[''])[0]))return v;
+const l=byKey.get(key);if(l&&same((l.addr.match(/\b\d{5}\b/)||[''])[0])){const c=calc(l);return snap(l,c||{arv:l.arvO||0,rehab:0,max:0,open:0,tgt:0,inv:0,spread:0,est:!l.arvO},null)}
+return null}
+async function loadSkip(file){if(!file)return;const say=t=>$('s5').textContent=t;
+if(/\.xlsx?$/i.test(file.name))return say('That is an Excel file. Save or export it as CSV, then import it again.');
+try{const rows=csv((await file.text()).replace(/^\uFEFF/,''));if(!rows.length)return say('Empty file.');
+const hs=Object.keys(rows[0]);
+const ak=findCol(hs,['property address','address','input property address','property street','street address','input address'],/^(?!.*(mail|owner|email)).*(property|situs|input).*(address|street)(?!.*(city|state|zip))/);
+if(!ak)return say('No property address column found. Columns: '+hs.join(', '));
+const zk=findCol(hs,['property zip','zip','input property zip','property zip code','zip code'],/^(?!.*mail).*(property|situs|input).*zip/);
+let ok=0,un=0;const seen=new Set();
+for(const r of rows){const a=r[ak];if(!a)continue;const key=nk(a);const zip=(String(zk?r[zk]:'').match(/\d{5}/)||[''])[0];
+const o=original(key,zip),id=key+(o?'':'|'+zip);
+const rec=S[id]||{addr:a.toUpperCase(),zip,ph:{},em:[],ex:{},dnc:false};if(o){rec.o=o;delete S[key+'|'+zip]}
+const phoneCols=hs.filter(h=>PH.test(h)&&/^\+?1?\D*\d{3}\D*\d{3}\D*\d{4}$/.test(r[h]));
+for(const h of phoneCols){const n=r[h].replace(/\D/g,'').slice(-10);const p=rec.ph[n]||{type:'',dnc:false};
+const tk=hs.find(k=>norm(k)===norm(h).replace(/ number$/,'')+' type');if(tk&&r[tk])p.type=r[tk];rec.ph[n]=p}
+for(const h of hs){const v=r[h];if(!v)continue;const nh=norm(h);
+if(/dnc|do not call|litigator/.test(nh)){if(yes(v)){const base=nh.replace(/ ?(dnc|do not call|litigator|tcpa).*$/,'');const pc=base&&phoneCols.find(k=>norm(k).replace(/ number$/,'')===base);if(pc)rec.ph[r[pc].replace(/\D/g,'').slice(-10)].dnc=true;else rec.dnc=true}}
+else if(/email/.test(nh)&&v.includes('@')){if(!rec.em.includes(v))rec.em.push(v)}
+else if(!phoneCols.includes(h)&&h!==ak&&!OURS.has(nh)&&!(PH.test(h)&&/type$/.test(nh)))rec.ex[h]=v}
+S[id]=rec;if(!seen.has(id)){seen.add(id);o||rec.o?ok++:un++}}
+const saved=saveS();renderSkip();
+say(`${file.name}: ${ok} matched to original leads, ${un} not matched.`+(un?' For unmatched ones, load your 311 file first, then import this again.':'')+(saved?'':' Warning: this browser could not save them; they will be lost on reload.'))}
+catch(e){say('Could not read that file: '+e.message)}}
+const tel=n=>`(${n.slice(0,3)}) ${n.slice(3,6)}-${n.slice(6)}`;
+function renderSkip(){const ls=Object.values(S).sort((a,b)=>(b.o?.sc||0)-(a.o?.sc||0));
+$('st').innerHTML=ls.map(r=>{const o=r.o||{},full=[o.pa||r.addr,o.pc,o.ps,o.pz||r.zip].filter(Boolean).join(', ');
+const ph=Object.entries(r.ph).map(([n,p])=>{const d=p.dnc||r.dnc;return`<div>${d?`<span class="dnc">DNC · ${tel(n)}</span>`:`<a href="tel:+1${n}">${tel(n)}</a>`} ${esc(p.type)}</div>`}).join('');
+return`<tr><td>${o.sc??'—'}</td><td><b>${esc(o.pa||r.addr)}</b>${r.o?'':'<div class="dnc">No original match</div>'}</td><td>${esc(o.own||'—')}</td><td>${ph||'—'}</td><td>${r.em.map(e=>`<div><a href="mailto:${esc(encodeURI(e))}">${esc(e)}</a></div>`).join('')||'—'}</td><td>${o.arv?f(o.arv):'—'}</td><td>${o.max?f(o.max):'—'}</td><td>${o.op?f(o.op):'—'}</td><td>${o.vi??'—'}</td><td>${esc(o.ab||'—')}</td><td>${esc([o.mf||o.ma,o.mcy||o.mc,o.ms,o.mz].filter(Boolean).join(' ')||'—')}</td><td>${esc(o.dq||'—')}</td><td class="wrap">${Object.entries(r.ex).map(([k,v])=>`<div><span style="color:var(--m)">${esc(k)}:</span> ${esc(v)}</div>`).join('')||'—'}</td><td><a target="_blank" href="https://www.zillow.com/homes/${enc(full)}_rb/">Comps</a> <a target="_blank" href="https://www.google.com/maps/search/${enc(full)}">Map</a></td></tr>`}).join('')||'<tr><td colspan="14">Import your skip-trace results above.</td></tr>'}
+function exportTraced(){const rs=Object.values(S);if(!rs.length)return $('s5').textContent='Nothing to export yet.';
+const n=Math.max(1,...rs.map(r=>Object.keys(r.ph).length)),m=Math.max(1,...rs.map(r=>r.em.length)),ex=[...new Set(rs.flatMap(r=>Object.keys(r.ex)))];
+const seq=k=>Array.from({length:k},(_,i)=>i);
+const h=['Address','City','State','Zip','Owner',...seq(n).flatMap(i=>[`Phone ${i+1}`,`Phone ${i+1} Type`,`Phone ${i+1} DNC`]),...seq(m).map(i=>`Email ${i+1}`),'ARV','Max Contract','Open Offer',...ex];
+const data=rs.map(r=>{const o=r.o||{},p=Object.entries(r.ph);return[o.pa||r.addr,o.pc,o.ps,o.pz||r.zip,o.own,...seq(n).flatMap(i=>p[i]?[p[i][0],p[i][1].type,p[i][1].dnc||r.dnc?'Yes':'']:['','','']),...seq(m).map(i=>r.em[i]),o.arv,o.max,o.op,...ex.map(k=>r.ex[k])]});
+showExport('skiptraced-leads.csv',[h,...data],rs.map(r=>({pa:r.o?.pa||r.addr,own:r.o?.own||'',arv:r.o?.arv,max:r.o?.max})),'Skip-traced leads')}
+function clearSkip(){if(!confirm('Remove all imported skip-trace contacts?'))return;S={};saveS();renderSkip();$('s5').textContent=''}
+lockScroll($('w1'));lockScroll($('w5'));renderSkip();
+
+/* session links: the address holds an ID, the data stays in this browser */
+const INPUTS=()=>[...['dy','co','sv','ln','fl','mv','xv','zp','sn','rn'],...Object.keys(A).map(k=>'a_'+k)];
+var SID=(location.hash.match(/s=([\w-]+)/)||[])[1]||'';
+let saveT=0,restoring=!!SID;
+const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('dwe-sessions',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=async(mode,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>{d.close();ok(q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}})};
+const note=t=>$('ss').textContent=t;
+const snapshot=()=>({v:1,at:Date.now(),L,FR,sel,S,V:getV(),inp:Object.fromEntries(INPUTS().map(k=>[k,$(k).value])),txt:['s1','s2','s2b'].map(k=>$(k).textContent),pos:{y:window.scrollY,w1:[$('w1').scrollLeft,$('w1').scrollTop],w5:[$('w5').scrollLeft,$('w5').scrollTop]}});
+async function saveSession(){clearTimeout(saveT);saveT=0;if(restoring||!L.length)return;
+if(!SID){SID=Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{history.replaceState(null,'','#s='+SID)}catch(e){}}
+try{const d=snapshot(),id=SID;await idb('readwrite',o=>o.put(d,id));note(`Saved ${new Date().toLocaleTimeString()} · ${d.L.length} leads. Bookmark or copy this session link to continue later.`)}
+catch(e){note('This viewer could not save the session. Open the hosted page in Safari or Chrome, or use Save backup file.')}}
+const queue=()=>{clearTimeout(saveT);saveT=setTimeout(saveSession,700)};
+function apply(d){for(const[k,v]of Object.entries(d.inp||{}))if($(k))$(k).value=v;
+L=d.L||[];byKey=new Map(L.map(l=>[l.key,l]));acc=new Map(L.filter(l=>l.acct).map(l=>[l.acct,l]));
+for(const l of L){try{const j=localStorage.getItem('ed:'+l.key);if(j){const e=JSON.parse(j);if(e.a)l.arvO=e.a;if(e.s){l.sqft=e.s;l.sqftEd=1}if(e.t)l.tier=e.t;if(e.x)l.touched=1}if(localStorage.getItem('dq:'+l.key))l.delq=true}catch(e){}}
+setV({...(d.V||{}),...getV()});S={...(d.S||{}),...getS()};saveS();
+FR=d.FR||null;sel=L[d.sel]?d.sel:-1;(d.txt||[]).forEach((t,i)=>$(['s1','s2','s2b'][i]).textContent=t);
+render(!!FR);renderSkip();const p=d.pos||{};setTimeout(()=>{for(const k of['w1','w5'])if(p[k]){$(k).scrollLeft=p[k][0];$(k).scrollTop=p[k][1]}window.scrollTo(0,p.y||0)},60)}
+async function restore(){if(!SID)return;note('Opening your saved session…');
+try{const d=await idb('readonly',o=>o.get(SID));restoring=false;
+if(!d)return note('No data for this link on this device or browser. Open a backup file, or import your files.');
+apply(d);note(`Session restored (${L.length} leads, last saved ${new Date(d.at).toLocaleString()}). No need to reimport.`)}
+catch(e){restoring=false;note('Could not open saved data here. Open a backup file, or import your files.')}}
+async function copyLink(){if(!L.length)return note('Nothing to save yet. Import your files first.');await saveSession();
+try{await navigator.clipboard.writeText(location.href);note('Session link copied. Paste it into your notes or bookmark it.')}catch(e){note('Copy this link: '+location.href)}}
+async function backupSession(){if(!L.length)return note('Nothing to back up yet. Import your files first.');
+const name=`dallas-session-${new Date().toISOString().slice(0,10)}.json`,file=new File([JSON.stringify(snapshot())],name,{type:'application/json'});
+try{if(navigator.canShare&&navigator.canShare({files:[file]}))return await navigator.share({files:[file]})}catch(e){if(e.name==='AbortError')return}
+const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+async function openBackup(file){if(!file)return;try{const d=JSON.parse(await file.text());if(d.v!==1||!Array.isArray(d.L))throw 0;
+await saveSession();SID='';restoring=false;apply(d);await saveSession()}catch(e){note('That is not a session backup file from this engine.')}}
+const draw=render;render=function(keep){draw(keep);queue()};
+for(const ev of['change','click','scroll','touchend'])document.addEventListener(ev,queue,true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession()});
+window.addEventListener('pagehide',saveSession);window.addEventListener('hashchange',()=>location.reload());
+try{navigator.storage.persist()}catch(e){}
+restore();
+</script></body></html>
